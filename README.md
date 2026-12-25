@@ -4,7 +4,7 @@
 
 In December 2026, fake copies of popular AI agent skills took over the rankings of [skills.sh](https://skills.sh), the directory many people use to find skills for Claude Code, Cursor and Codex. Installing one could lead an agent to run a script that dropped an infostealer on Windows. JFrog disclosed the campaign as [LeaderboardCoup](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/).
 
-This repository adds measurements from public data: how far the takeover went, when it was rehearsed, and how the operator moved its servers. The data and the scripts that produced it are included.
+This repository adds measurements from public data: how far the takeover went, when it was rehearsed, and how often the stealer's server address changed. The data and the scripts that produced it are included.
 
 **Last checked:** 25 December 2026
 
@@ -35,11 +35,13 @@ On 13 December, 66 surge.sh entries appeared in the trending list, the highest a
 
 A user [reported the hidden payload](https://github.com/vercel-labs/skills/issues/3088) to Vercel's public repository on 13 December at 08:31 UTC, eight days before the disclosure. The issue is still open, and we saw no reply there from anyone identifying as Vercel staff. We do not know what was handled privately.
 
-### 3. The server address was changed days before the trial
+### 3. The stealer's server address changed at least 14 times
 
-The stealer reads its server address from an Ethereum smart contract, so the operator can move every infected machine with one transaction. We read the contract's past states and found **14 changes** between 25 February and 10 December 2026.
+The stealer, [identified by AIR as Remus](https://www.air.security/blog-posts/skillroulette), reads its server address from an Ethereum smart contract. One transaction moves every infected machine to a new server. We read the contract's past states and found 14 changes between 25 February and 10 December 2026.
 
-The latest came on **10 December at 14:20 UTC**, less than three days before the trial run. It was still the current value on 25 December. Full history: [contract-history.csv](data/contract-history.csv).
+The latest came on 10 December at 14:20 UTC, and it was still the current value on 25 December. Full history: [contract-history.csv](data/contract-history.csv).
+
+**This contract is not exclusive to the skills.sh campaign.** Unit 42 documented it in [other Remus activity](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-05-22-RemusStealer-Delivered-via-Software-Search-Redirection.txt) as early as May, so a change cannot be tied to this campaign alone. Mallory [published the history up to early November](https://github.com/malloryai/chameleon-reel-research/blob/HEAD/reports/go-loader-in-memory-stealer-ethereum-fallback.md) before us, and our values match. We add the later changes and a script to rebuild the list.
 
 ### 4. A removed malicious repository still shows three "Pass" results
 
@@ -151,6 +153,8 @@ No skill was installed and no malware was run. We found public projects with the
 - Vercel: [Security bulletin](https://vercel.com/kb/bulletin/security-bulletin-malicious-agent-skills-listed-on-skills-sh)
 - AIR: [TrojanPony](https://www.air.security/blog-posts/trojanpony) and [SkillRoulette](https://www.air.security/blog-posts/skillroulette)
 - Snyk: [LeaderboardCoup analysis](https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/)
+- Unit 42: [Remus activity, May 2026](https://github.com/PaloAltoNetworks/Unit42-timely-threat-intel/blob/main/2026-05-22-RemusStealer-Delivered-via-Software-Search-Redirection.txt)
+- Mallory: [Go loader with an Ethereum fallback](https://github.com/malloryai/chameleon-reel-research/blob/HEAD/reports/go-loader-in-memory-stealer-ethereum-fallback.md)
 - Ranking archives: [vishalsachdev/skills-sh](https://github.com/vishalsachdev/skills-sh) and [LinklyAI/best-skills](https://github.com/LinklyAI/best-skills)
 
 Found a mistake? Open an issue with a source.
